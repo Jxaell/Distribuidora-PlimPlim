@@ -1,21 +1,21 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class CuidadoPersonal extends producto{
-    private int ML;
+public class CuidadoPersonal extends Producto {
+    private int ml;
     private String tipo;
 
-    public CuidadoPersonal(int codigo, String nombre, int precio, int stock, int ML, String tipo) {
+    public CuidadoPersonal(int codigo, String nombre, int precio, int stock, int ml, String tipo) {
         super(codigo, nombre, precio, stock);
-        this.ML = ML;
+        this.ml = ml;
         this.tipo = tipo;
     }
 
-    public int getML() {
-        return ML;
+    public int getMl() {
+        return ml;
     }
 
-    public void setML(int ML) {
-        this.ML = ML;
+    public void setMl(int ml) {
+        this.ml = ml;
     }
 
     public String getTipo() {

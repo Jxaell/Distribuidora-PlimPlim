@@ -1,15 +1,15 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class producto{
+public class Producto {
     private int codigo;
     private String nombre;
     private int precio;
     private int stock;
 
-    public producto() {
+    public Producto() {
     }
 
-    public producto(int codigo, String nombre, int precio, int stock) {
+    public Producto(int codigo, String nombre, int precio, int stock) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;

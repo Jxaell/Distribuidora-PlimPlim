@@ -1,20 +1,21 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class Salud {
-    private int UnidadesPorPaquete;
+public class Salud extends Producto {
+    private int unidadesPorPaquete;
     private boolean desechable;
 
-    public Salud(int unidadesPorPaquete, boolean desechable) {
-        UnidadesPorPaquete = unidadesPorPaquete;
+    public Salud(int codigo, String nombre, int precio, int stock, int unidadesPorPaquete, boolean desechable) {
+        super(codigo, nombre, precio, stock);
+        this.unidadesPorPaquete = unidadesPorPaquete;
         this.desechable = desechable;
     }
 
     public int getUnidadesPorPaquete() {
-        return UnidadesPorPaquete;
+        return unidadesPorPaquete;
     }
 
     public void setUnidadesPorPaquete(int unidadesPorPaquete) {
-        UnidadesPorPaquete = unidadesPorPaquete;
+        this.unidadesPorPaquete = unidadesPorPaquete;
     }
 
     public boolean isDesechable() {
@@ -25,3 +26,4 @@ public class Salud {
         this.desechable = desechable;
     }
 }
+

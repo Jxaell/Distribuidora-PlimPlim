@@ -1,6 +1,6 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class saneante extends producto{
+public class saneante extends Producto {
 
     private String tipo_piso;
     private int ml_producto;
