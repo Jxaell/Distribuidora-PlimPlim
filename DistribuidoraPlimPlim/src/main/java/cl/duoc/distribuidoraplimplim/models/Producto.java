@@ -1,7 +1,7 @@
 package cl.duoc.distribuidoraplimplim.models;
 
 public class Producto {
-    private int codigo;
+    private String codigo;
     private String nombre;
     private int precio;
     private int stock;
@@ -10,7 +10,7 @@ public class Producto {
     public Producto() {
     }
 
-    public Producto(int codigo, String nombre, int precio, int stock) {
+    public Producto(String codigo, String nombre, int precio, int stock) {
         this.setCodigo(codigo);
         this.setNombre(nombre);
         this.setPrecio(precio);
@@ -18,12 +18,17 @@ public class Producto {
         this.setProveedor(proveedor);
     }
 
-    public int getCodigo() {
+    public String getCodigo() {
         return codigo;
     }
 
-    public void setCodigo(int codigo) {
-        this.codigo = codigo;
+    public void setCodigo(String codigo) {
+        if (codigo == null || codigo.isEmpty()) {
+            throw new  IllegalArgumentException("El codigo es obligatorio");
+        }
+        else {
+            this.codigo = codigo;
+        }
     }
 
     public String getNombre() {
@@ -31,6 +36,8 @@ public class Producto {
     }
 
     public void setNombre(String nombre) {
+        if (nombre == null || nombre.isEmpty())
+            throw new  IllegalArgumentException("El nombre es obligatorio");
         this.nombre = nombre;
     }
 
@@ -39,6 +46,8 @@ public class Producto {
     }
 
     public void setPrecio(int precio) {
+        if (precio < 0)
+            throw new  IllegalArgumentException("El precio es obligatorio");
         this.precio = precio;
     }
 
@@ -47,6 +56,8 @@ public class Producto {
     }
 
     public void setStock(int stock) {
+        if  (stock < 0)
+            throw new  IllegalArgumentException("El stock es obligatorio");
         this.stock = stock;
     }
 
@@ -54,6 +65,8 @@ public class Producto {
         return proveedor;
     }
     public void setProveedor(Proveedor proveedor) {
+        if (proveedor == null)
+            throw new  IllegalArgumentException("El proveedor es obligatorio");
         this.proveedor = proveedor;
     }
 }

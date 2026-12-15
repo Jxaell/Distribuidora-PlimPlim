@@ -4,7 +4,7 @@ public class CuidadoPersonal extends Producto {
     private int ml;
     private String tipo;
 
-    public CuidadoPersonal(int codigo, String nombre, int precio, int stock, int ml, String tipo) {
+    public CuidadoPersonal(String codigo, String nombre, int precio, int stock, int ml, String tipo) {
         super(codigo, nombre, precio, stock);
         this.setMl(ml);
         this.setTipo(tipo);

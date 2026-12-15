@@ -5,10 +5,10 @@ public class Saneante extends Producto {
     private String tipo_piso;
     private int ml_producto;
 
-    public Saneante(int codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
+    public Saneante(String codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
         super(codigo, nombre, precio, stock);
-        this.tipo_piso = tipo_piso;
-        this.ml_producto = ml_producto;
+        this.setTipo_piso(tipo_piso);
+        this.setMl_producto(ml_producto);
     }
 
     public Saneante() {
@@ -19,7 +19,13 @@ public class Saneante extends Producto {
     }
 
     public void setTipo_piso(String tipo_piso) {
-        this.tipo_piso = tipo_piso;
+        if ( tipo_piso == null || tipo_piso.isEmpty() ) {
+            throw new IllegalArgumentException("El tipo de piso no puede ser nulo o estar vacio");
+        }
+        else {
+            this.tipo_piso = tipo_piso;
+        }
+
     }
 
     public int getMl_producto() {
@@ -27,7 +33,12 @@ public class Saneante extends Producto {
     }
 
     public void setMl_producto(int ml_producto) {
-        this.ml_producto = ml_producto;
+        if (  ml_producto < 0 || ml_producto > 5000 ) {
+            throw new IllegalArgumentException("Los ml deben ser desde 0 a 5000 ");
+        }
+        else {
+            this.ml_producto = ml_producto;
+        }
     }
 
 
