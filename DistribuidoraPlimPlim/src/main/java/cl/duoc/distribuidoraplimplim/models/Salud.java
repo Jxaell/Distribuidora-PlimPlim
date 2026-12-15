@@ -6,8 +6,8 @@ public class Salud extends Producto {
 
     public Salud(int codigo, String nombre, int precio, int stock, int unidadesPorPaquete, boolean desechable) {
         super(codigo, nombre, precio, stock);
-        this.unidadesPorPaquete = unidadesPorPaquete;
-        this.desechable = desechable;
+        this.setUnidadesPorPaquete(unidadesPorPaquete);
+        this.setDesechable(desechable);
     }
 
     public int getUnidadesPorPaquete() {
@@ -15,13 +15,17 @@ public class Salud extends Producto {
     }
 
     public void setUnidadesPorPaquete(int unidadesPorPaquete) {
-        this.unidadesPorPaquete = unidadesPorPaquete;
+        if ( unidadesPorPaquete < 1 || unidadesPorPaquete > 100) {
+            throw new IllegalArgumentException("Las unidades por paquete deben ser entre 1 y 100");
+        }
+        else {
+            this.unidadesPorPaquete = unidadesPorPaquete;
+        }
     }
 
     public boolean isDesechable() {
         return desechable;
     }
-
     public void setDesechable(boolean desechable) {
         this.desechable = desechable;
     }

@@ -15,9 +15,12 @@ public class CuidadoPersonal extends Producto {
     }
 
     public void setMl(int ml) {
-        if (ml < 0 || ml > 5000)
-            throw  new IllegalArgumentException("ML desde 0 a 5000");
-        this.ml = ml;
+        if (ml < 0 || ml > 5000){
+            throw new IllegalArgumentException("Los ml deben ser desde 0 a 5000");
+        }
+        else {
+            this.ml = ml;
+        }
     }
 
     public String getTipo() {
@@ -25,8 +28,11 @@ public class CuidadoPersonal extends Producto {
     }
 
     public void setTipo(String tipo) {
-        if (tipo == null || tipo.isEmpty())
-            throw   new IllegalArgumentException("El tipo de Producto a ingresar no puede estar vacio");
-        this.tipo = tipo;
+        if (tipo == null || tipo.isEmpty()) {
+            throw new IllegalArgumentException("El tipo de Producto a ingresar no puede estar vacio");
+        }
+        else {
+            this.tipo = tipo;
+        }
     }
 }
