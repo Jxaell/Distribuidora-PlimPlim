@@ -1,17 +1,17 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class saneante extends Producto {
+public class Saneante extends Producto {
 
     private String tipo_piso;
     private int ml_producto;
 
-    public saneante(int codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
+    public Saneante(int codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
         super(codigo, nombre, precio, stock);
         this.tipo_piso = tipo_piso;
         this.ml_producto = ml_producto;
     }
 
-    public saneante() {
+    public Saneante() {
     }
 
     public String getTipo_piso() {
