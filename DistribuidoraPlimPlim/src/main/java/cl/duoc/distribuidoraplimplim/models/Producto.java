@@ -5,7 +5,6 @@ public class Producto {
     private String nombre;
     private int precio;
     private int stock;
-    private String estado = "Solicitado";
     private Proveedor proveedor;
 
     public Producto() {
@@ -49,13 +48,6 @@ public class Producto {
 
     public void setStock(int stock) {
         this.stock = stock;
-    }
-
-    public String getEstado() {
-        return estado;
-    }
-    public void setEstado(String estado) {
-        this.estado = estado;
     }
 
     public Proveedor getProveedor() {
