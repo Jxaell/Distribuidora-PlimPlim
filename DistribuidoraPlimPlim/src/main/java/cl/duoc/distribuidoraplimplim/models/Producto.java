@@ -6,16 +6,17 @@ public class Producto {
     private int precio;
     private int stock;
     private String estado = "Solicitado";
+    private Proveedor proveedor;
 
     public Producto() {
     }
 
     public Producto(int codigo, String nombre, int precio, int stock) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precio = precio;
-        this.stock = stock;
-        this.estado = "Solicitado";
+        this.setCodigo(codigo);
+        this.setNombre(nombre);
+        this.setPrecio(precio);
+        this.setStock(stock);
+        this.setProveedor(proveedor);
     }
 
     public int getCodigo() {
@@ -57,5 +58,11 @@ public class Producto {
         this.estado = estado;
     }
 
+    public Proveedor getProveedor() {
+        return proveedor;
+    }
+    public void setProveedor(Proveedor proveedor) {
+        this.proveedor = proveedor;
+    }
 }
 

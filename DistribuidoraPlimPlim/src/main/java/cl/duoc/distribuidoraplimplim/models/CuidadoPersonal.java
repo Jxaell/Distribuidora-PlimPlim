@@ -6,8 +6,8 @@ public class CuidadoPersonal extends Producto {
 
     public CuidadoPersonal(int codigo, String nombre, int precio, int stock, int ml, String tipo) {
         super(codigo, nombre, precio, stock);
-        this.ml = ml;
-        this.tipo = tipo;
+        this.setMl(ml);
+        this.setTipo(tipo);
     }
 
     public int getMl() {
@@ -15,6 +15,8 @@ public class CuidadoPersonal extends Producto {
     }
 
     public void setMl(int ml) {
+        if (ml < 0 || ml > 5000)
+            throw  new IllegalArgumentException("ML desde 0 a 5000");
         this.ml = ml;
     }
 
@@ -23,6 +25,8 @@ public class CuidadoPersonal extends Producto {
     }
 
     public void setTipo(String tipo) {
+        if (tipo == null || tipo.isEmpty())
+            throw   new IllegalArgumentException("El tipo de Producto a ingresar no puede estar vacio");
         this.tipo = tipo;
     }
 }
