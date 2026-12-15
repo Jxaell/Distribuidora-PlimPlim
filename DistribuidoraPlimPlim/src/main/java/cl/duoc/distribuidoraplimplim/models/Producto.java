@@ -1,6 +1,6 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class Producto {
+public abstract class Producto implements Descuento{
     private String codigo;
     private String nombre;
     private int precio;
@@ -68,6 +68,19 @@ public class Producto {
         if (proveedor == null)
             throw new  IllegalArgumentException("El proveedor es obligatorio");
         this.proveedor = proveedor;
+    }
+
+    public abstract double calcularPrecioFinal();
+    @Override
+    public boolean descontar(int cantidad) {
+        return false;
+    }
+
+    @Override
+    public double calculo(int cantidad) {
+        if ( cantidad >= 20)
+            throw new  IllegalArgumentException("El cantidad es obligatorio");
+        return calcularPrecioFinal() * cantidad;
     }
 }
 

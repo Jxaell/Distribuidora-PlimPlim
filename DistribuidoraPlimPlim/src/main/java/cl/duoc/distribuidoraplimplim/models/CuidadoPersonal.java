@@ -1,6 +1,6 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class CuidadoPersonal extends Producto {
+public class CuidadoPersonal extends Producto implements Descuento {
     private int ml;
     private String tipo;
 
@@ -35,4 +35,11 @@ public class CuidadoPersonal extends Producto {
             this.tipo = tipo;
         }
     }
+
+    @Override
+    public double calcularPrecioFinal() {
+
+        return 0;
+    }
+
 }
