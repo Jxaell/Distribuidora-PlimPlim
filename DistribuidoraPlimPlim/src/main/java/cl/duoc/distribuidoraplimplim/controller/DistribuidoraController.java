@@ -229,6 +229,8 @@ public class DistribuidoraController {
         TxtTipoCuidado.clear();
         TxtMLProducto2.clear();
         TxtUnidades.clear();
+        TxtRut.clear();
+        TxtNombreP.clear();
 
     }
 
