@@ -13,20 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1170.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
-   <center>
-      <TableView fx:id="tablaProductos" prefHeight="673.0" prefWidth="959.0" BorderPane.alignment="CENTER">
-        <columns>
-          <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
-          <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
-            <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />
-            <TableColumn fx:id="colPrecio" prefWidth="138.0" text="Precio" />
-            <TableColumn fx:id="colTipo" prefWidth="118.0" text="Tipo" />
-        </columns>
-      </TableView>
-   </center>
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="796.0" prefWidth="1010.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
    <left>
-      <VBox prefHeight="454.0" prefWidth="158.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="739.0" prefWidth="211.0" BorderPane.alignment="CENTER">
          <children>
             <Label text="Insercion de datos">
                <VBox.margin>
@@ -177,23 +166,96 @@
                   </Button>
                </children>
             </HBox>
+            <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Button>
+            <Label fx:id="lblEstado" text="Esperando conexion ...">
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </Label>
          </children>
       </VBox>
    </left>
-   <bottom>
-      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
-            <Label fx:id="lblEstado" prefHeight="55.0" prefWidth="109.0" text="Esperando estado ....">
-               <HBox.margin>
-                  <Insets left="253.0" />
-               </HBox.margin>
-            </Label>
-            <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar">
-               <HBox.margin>
-                  <Insets left="100.0" top="20.0" />
-               </HBox.margin>
-            </Button>
+            <TableView fx:id="tablaProductos" prefHeight="686.0" prefWidth="664.0">
+               <columns>
+                  <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
+                  <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
+                  <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />
+                  <TableColumn fx:id="colPrecio" prefWidth="138.0" text="Precio" />
+                  <TableColumn fx:id="colTipo" prefWidth="118.0" text="Tipo" />
+               </columns>
+            </TableView>
+            <TableView prefHeight="667.0" prefWidth="799.0">
+              <columns>
+                <TableColumn prefWidth="169.0" text="Rut Proveedor" />
+                <TableColumn minWidth="0.0" prefWidth="206.0" text="Nombre Proveedor" />
+              </columns>
+            </TableView>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <VBox prefHeight="145.0" prefWidth="236.0">
+                     <children>
+                        <Label text="Insercion Proveedores">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </Label>
+                        <Label text="Rut Proveedor">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </Label>
+                        <TextField fx:id="TxtRut" prefHeight="17.0" prefWidth="152.0">
+                           <VBox.margin>
+                              <Insets left="5.0" right="5.0" top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </TextField>
+                        <Label text="Nombre Proveedor">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </Label>
+                        <TextField fx:id="TxtNombreP">
+                           <VBox.margin>
+                              <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                           </VBox.margin>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </TextField>
+                     </children>
+                  </VBox>
+                  <Label text="Precio Final">
+                     <HBox.margin>
+                        <Insets left="10.0" right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <TextField fx:id="TxtPrecioFinal">
+                     <HBox.margin>
+                        <Insets left="5.0" right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </TextField>
+               </children>
+            </HBox>
          </children>
-      </HBox>
-   </bottom>
+      </VBox>
+   </center>
 </BorderPane>
