@@ -2,10 +2,8 @@ package cl.duoc.distribuidoraplimplim.controller;
 
 import cl.duoc.distribuidoraplimplim.dao.PersistenciaException;
 import cl.duoc.distribuidoraplimplim.dao.DistribuidoraDao;
-import cl.duoc.distribuidoraplimplim.models.Salud;
-import cl.duoc.distribuidoraplimplim.models.Saneante;
-import cl.duoc.distribuidoraplimplim.models.Producto;
-import cl.duoc.distribuidoraplimplim.models.CuidadoPersonal;
+import cl.duoc.distribuidoraplimplim.repository.DistribuidoraRepository;
+import cl.duoc.distribuidoraplimplim.models.*;
 
 
 import javafx.beans.property.SimpleStringProperty;
@@ -37,11 +35,10 @@ public class DistribuidoraController {
     @FXML private TextField TxtUnidades;
     @FXML private CheckBox CHKDesechable;
     @FXML private Label lblEstado;
+    @FXML private TextField TxtRutProveedor;
+    @FXML private TextField TxtNombreProveedor;
 
-
-    private final DistribuidoraDao distribuidoraDao = new DistribuidoraDao();
     private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
-
 
 
     @FXML
@@ -56,7 +53,7 @@ public class DistribuidoraController {
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        tablaProductos.setItems(getProductos());
+        tablaProductos.setItems(DistribuidoraRepository.getProductos());
         colTipo.setCellValueFactory(cellData -> {
             Producto prod = cellData.getValue();
             String tipo="";
@@ -80,9 +77,9 @@ public class DistribuidoraController {
 
     private void cargarProductos() {
         try {
-            listaProductos.setAll(DistribuidoraDao.listarTodos());
+            DistribuidoraRepository.cargarProductos();
         } catch (PersistenciaException e) {
-            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
+            mostrarError("No fue posible cargar los productos.", e);
         }
     }
 
