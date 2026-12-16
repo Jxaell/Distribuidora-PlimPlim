@@ -17,7 +17,6 @@
    <center>
       <TableView fx:id="tablaProductos" prefHeight="673.0" prefWidth="959.0" BorderPane.alignment="CENTER">
         <columns>
-            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
           <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
           <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
             <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />

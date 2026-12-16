@@ -24,29 +24,29 @@ public class DistribuidoraDao{
                 tipo = rs.getInt("id_tipo");
                 if (tipo == 1) {
                     listaProductos.add(new Saneante(
-                            rs.getInt("Tipo"),
-                            rs.getString("ID"),
-                            rs.getInt("nombre"),
-                            rs.getInt("precio"),
+                            rs.getInt("ID"),
+                            rs.getString("Nombre"),
+                            rs.getInt("Precio"),
+                            rs.getInt("Cantidad"),
                             rs.getString("Tipo Piso"),
                             rs.getInt("Ml Producto")
                             ));
                 } else if (tipo == 2) {
                     listaProductos.add(new Salud(
-                            rs.getInt("Tipo"),
-                            rs.getString("ID"),
-                            rs.getInt("nombre"),
-                            rs.getInt("precio"),
+                            rs.getInt("ID"),
+                            rs.getString("Nombre"),
+                            rs.getInt("Precio"),
+                            rs.getInt("Cantidad"),
                             rs.getInt("Unidades por paquete"),
                             rs.getBoolean("Es desechable")
                     ));
                 }
                 else if (tipo == 3) {
                     listaProductos.add(new CuidadoPersonal(
-                            rs.getInt("Tipo"),
-                            rs.getString("ID"),
-                            rs.getInt("nombre"),
-                            rs.getInt("precio"),
+                            rs.getInt("ID"),
+                            rs.getString("Nombre"),
+                            rs.getInt("Precio"),
+                            rs.getInt("Cantidad"),
                             rs.getInt("Ml Producto"),
                             rs.getString("Tipo Cuidado")
                     ));
