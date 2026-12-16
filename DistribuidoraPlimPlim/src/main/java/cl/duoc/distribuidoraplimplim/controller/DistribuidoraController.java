@@ -46,6 +46,12 @@ public class DistribuidoraController {
 
     @FXML
     public void initialize() {
+        tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+            if (seleccionado != null) {
+                seleccionarProducto(seleccionado);
+            }
+        });
+
         cmbTipo.getItems().addAll("Saneante","Salud","Cuidado Personal");
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
@@ -175,16 +181,7 @@ public class DistribuidoraController {
     }
 
     @FXML
-    private void seleccionarProducto() {
-        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
-        if (seleccionado == null) {
-            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-            alerta.setTitle("Selecciona un Producto");
-            alerta.setHeaderText(null);
-            alerta.setContentText("Selecciona una fila de la tabla antes de eliminar.");
-            alerta.showAndWait();
-            return;
-        }
+    private void seleccionarProducto(Producto seleccionado) {
         limpiar();
         TxtNombre.setText(seleccionado.getNombre());
         TxtPrecio.setText(Double.toString(seleccionado.getPrecio()));

@@ -1,7 +1,7 @@
 package cl.duoc.distribuidoraplimplim.models;
 
 public abstract class Producto implements Descuento {
-    private String codigo;
+    private int codigo;
     private String nombre;
     private int precio;
     private int stock;
@@ -22,8 +22,8 @@ public abstract class Producto implements Descuento {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
-        if (codigo == null || codigo.isEmpty()) {
+    public void setCodigo(int codigo) {
+        if (codigo >0) {
             throw new  IllegalArgumentException("El codigo es obligatorio");
         }
         else {
