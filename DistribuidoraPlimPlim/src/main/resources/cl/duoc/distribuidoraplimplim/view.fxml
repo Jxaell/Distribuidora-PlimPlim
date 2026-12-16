@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1168.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <center>
+      <TableView prefHeight="470.0" prefWidth="658.0" BorderPane.alignment="CENTER">
+        <columns>
+            <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
+          <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
+          <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
+            <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />
+            <TableColumn fx:id="colPrecio" prefWidth="138.0" text="Precio" />
+            <TableColumn fx:id="colPrecioFinal" prefWidth="118.0" text="Precio Final" />
+        </columns>
+      </TableView>
+   </center>
+   <left>
+      <VBox prefHeight="454.0" prefWidth="158.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Insercion de datos">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" top="5.0" />
+               </VBox.margin>
+            </Label>
+            <ComboBox fx:id="cmbTipo" prefHeight="25.0" prefWidth="158.0" promptText="Tipo producto">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </ComboBox>
+            <Label text="Nombre">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtNombre" prefHeight="25.0" prefWidth="131.0">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Label text="Precio">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtPrecio">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Label text="Cantidad">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtCantidad">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Line endX="100.0" startX="-100.0" stroke="#d1c5c5">
+               <VBox.margin>
+                  <Insets left="5.0" right="5.0" top="11.0" />
+               </VBox.margin>
+            </Line>
+            <Label text="Saneantes">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Tipo de superficie">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtTipoPiso">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </TextField>
+            <Label text="ML del producto">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtMLProducto">
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </TextField>
+            <Line endX="100.0" startX="-100.0" stroke="#d1c5c5">
+               <VBox.margin>
+                  <Insets left="5.0" right="5.0" top="11.0" />
+               </VBox.margin>
+            </Line>
+            <Label text="Cuidado personal">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Tipo de cuidado">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtTipoCuidado">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Label text="ML del producto">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtMLProducto2">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <Line endX="100.0" startX="-100.0" stroke="#d1c5c5">
+               <VBox.margin>
+                  <Insets left="5.0" right="5.0" top="11.0" />
+               </VBox.margin>
+            </Line>
+            <Label text="Salud">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Unidades por paquete">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <TextField fx:id="TxtUnidades">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </TextField>
+            <CheckBox fx:id="CHKDesechable" mnemonicParsing="false" text="Es desechable">
+               <VBox.margin>
+                  <Insets left="5.0" top="10.0" />
+               </VBox.margin>
+            </CheckBox>
+            <Line endX="100.0" startX="-100.0" stroke="#d1c5c5">
+               <VBox.margin>
+                  <Insets left="5.0" right="5.0" top="11.0" />
+               </VBox.margin>
+            </Line>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Button mnemonicParsing="false" text="Guardar">
+                     <HBox.margin>
+                        <Insets left="10.0" top="5.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" text="Actualizar">
+                     <HBox.margin>
+                        <Insets left="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Button mnemonicParsing="false" text="Eliminar">
+                     <HBox.margin>
+                        <Insets left="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+</BorderPane>
