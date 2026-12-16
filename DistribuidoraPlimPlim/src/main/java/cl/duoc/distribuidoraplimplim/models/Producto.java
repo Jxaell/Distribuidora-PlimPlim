@@ -10,7 +10,7 @@ public abstract class Producto implements Descuento {
     public Producto() {
     }
 
-    public Producto(String codigo, String nombre, int precio, int stock) {
+    public Producto(int codigo, String nombre, int precio, int stock) {
         this.setCodigo(codigo);
         this.setNombre(nombre);
         this.setPrecio(precio);
@@ -18,7 +18,7 @@ public abstract class Producto implements Descuento {
         this.setProveedor(proveedor);
     }
 
-    public String getCodigo() {
+    public int getCodigo() {
         return codigo;
     }
 
