@@ -1,6 +1,6 @@
 package cl.duoc.distribuidoraplimplim.models;
 
-public class Salud extends Producto implements Descuento{
+public class Salud extends Producto implements Descuento {
     private int unidadesPorPaquete;
     private boolean desechable;
 
@@ -26,13 +26,19 @@ public class Salud extends Producto implements Descuento{
     public boolean isDesechable() {
         return desechable;
     }
+
     public void setDesechable(boolean desechable) {
         this.desechable = desechable;
     }
 
     @Override
-    public double calcularPrecioFinal() {
-        return 0;
+    public double CalcularDescuento(int precio) {
+        return precio * (0.1);
+    }
+
+    @Override
+    public double CalcularPrecioFinal(int precio) {
+        return precio - CalcularDescuento(precio);
     }
 }
 

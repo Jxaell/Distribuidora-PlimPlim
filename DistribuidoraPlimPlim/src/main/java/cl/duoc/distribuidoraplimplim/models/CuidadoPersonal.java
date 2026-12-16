@@ -37,9 +37,13 @@ public class CuidadoPersonal extends Producto implements Descuento {
     }
 
     @Override
-    public double calcularPrecioFinal() {
+    public double CalcularDescuento(int precio) {
+        return precio * (0.1);
+    }
 
-        return 0;
+    @Override
+    public double CalcularPrecioFinal(int precio) {
+        return precio - CalcularDescuento(precio);
     }
 
 }
