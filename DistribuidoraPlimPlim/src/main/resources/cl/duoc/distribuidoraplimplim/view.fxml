@@ -13,9 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1170.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1170.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
    <center>
-      <TableView prefHeight="673.0" prefWidth="959.0" BorderPane.alignment="CENTER">
+      <TableView fx:id="tablaProductos" prefHeight="673.0" prefWidth="959.0" BorderPane.alignment="CENTER">
         <columns>
             <TableColumn fx:id="colTipo" prefWidth="110.0" text="Tipo" />
           <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
@@ -161,17 +161,17 @@
             </Line>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Button mnemonicParsing="false" text="Guardar">
+                  <Button mnemonicParsing="false" onAction="#guardarProducto" text="Guardar">
                      <HBox.margin>
                         <Insets left="10.0" top="5.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" text="Actualizar">
+                  <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Actualizar">
                      <HBox.margin>
                         <Insets left="5.0" top="5.0" />
                      </HBox.margin>
                   </Button>
-                  <Button mnemonicParsing="false" text="Eliminar">
+                  <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar">
                      <HBox.margin>
                         <Insets left="5.0" top="5.0" />
                      </HBox.margin>
@@ -182,10 +182,19 @@
       </VBox>
    </left>
    <bottom>
-      <Label fx:id="lblestado" prefHeight="55.0" prefWidth="109.0" text="Esperando estado ...." BorderPane.alignment="CENTER">
-         <BorderPane.margin>
-            <Insets left="-500.0" />
-         </BorderPane.margin>
-      </Label>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label fx:id="lblEstado" prefHeight="55.0" prefWidth="109.0" text="Esperando estado ....">
+               <HBox.margin>
+                  <Insets left="253.0" />
+               </HBox.margin>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar">
+               <HBox.margin>
+                  <Insets left="100.0" top="20.0" />
+               </HBox.margin>
+            </Button>
+         </children>
+      </HBox>
    </bottom>
 </BorderPane>

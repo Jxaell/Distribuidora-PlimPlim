@@ -96,7 +96,7 @@ public class DistribuidoraController {
         String TipoCuidado = TxtTipoCuidado.getText();
         String MLProducto2Txt = TxtMLProducto2.getText();
         String UnidadesTxt = TxtUnidades.getText();
-        Boolean Desechable = CHKDesechable.hasProperties();
+        Boolean Desechable = CHKDesechable.isSelected();
 
 
         int precio= Integer.parseInt(precioTxt);
