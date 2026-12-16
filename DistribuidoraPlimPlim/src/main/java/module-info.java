@@ -8,4 +8,5 @@ module cl.duoc.distribuidoraplimplim {
     exports cl.duoc.distribuidoraplimplim;
     exports cl.duoc.distribuidoraplimplim.controller;
     opens cl.duoc.distribuidoraplimplim.controller to javafx.fxml;
+    opens cl.duoc.distribuidoraplimplim.models to javafx.base;
 }

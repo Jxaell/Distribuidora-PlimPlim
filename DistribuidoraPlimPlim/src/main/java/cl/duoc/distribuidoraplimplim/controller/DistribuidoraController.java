@@ -13,7 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import java.sql.SQLException;
+
 
 public class DistribuidoraController {
     @FXML private TableView<Producto> tablaProductos;
@@ -56,7 +56,7 @@ public class DistribuidoraController {
         });
 
         cmbTipo.getItems().addAll("Saneante","Salud","Cuidado Personal");
-        colID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colID.setCellValueFactory(new PropertyValueFactory<>("codigo"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
@@ -74,9 +74,15 @@ public class DistribuidoraController {
 
             return new SimpleStringProperty(tipo);
         });
-        colRutProveedor.setCellValueFactory(new PropertyValueFactory<>("Rut Proveedor"));
-        colProveedor.setCellValueFactory(new PropertyValueFactory<>("Nombre Proveedor"));
+        colRutProveedor.setCellValueFactory(cellData -> {
+            Producto prod = cellData.getValue();
+            return new SimpleStringProperty(prod.getProveedor().getRut());
+        });
 
+        colProveedor.setCellValueFactory(cellData -> {
+            Producto prod = cellData.getValue();
+            return new SimpleStringProperty(prod.getProveedor().getNombre());
+        });
         cargarProductos();
 
     }
@@ -220,7 +226,7 @@ public class DistribuidoraController {
     private void seleccionarProducto(Producto seleccionado) {
         limpiar();
         TxtNombre.setText(seleccionado.getNombre());
-        TxtPrecio.setText(Double.toString(seleccionado.getPrecio()));
+        TxtPrecio.setText(Integer.toString(seleccionado.getPrecio()));
         TxtCantidad.setText(Integer.toString(seleccionado.getStock()));
         TxtRut.setText(seleccionado.getProveedor().getRut());
         TxtNombreP.setText(seleccionado.getProveedor().getNombre());
