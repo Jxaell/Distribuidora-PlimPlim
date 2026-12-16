@@ -18,6 +18,7 @@ public abstract class Producto implements Descuento {
         this.setProveedor(proveedor);
     }
 
+    //
     public int getCodigo() {
         return codigo;
     }
