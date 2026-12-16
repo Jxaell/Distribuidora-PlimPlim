@@ -73,49 +73,74 @@ public class DistribuidoraDao{
         return listaProductos;
     }
 
-    public static void insertar(Producto producto) throws SQLException {
-        if (producto instanceof Saneante) {
-            Saneante san=(Saneante) producto;
-            String sql = "INSERT INTO producto(nombre, precio, cantidad, tipo_piso,ml_producto, id_tipo) VALUES (?,?,?,?,?,?)";
-            Connection con = ConexionDatabase.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, san.getNombre());
-            ps.setDouble(2, san.getPrecio());
-            ps.setInt(3, san.getStock());
-            ps.setString(4, san.getTipo_piso());
-            ps.setInt(5, san.getMl_producto());
-            ps.setInt(6,1);
-            ps.executeUpdate();
-        }
-        else if (producto instanceof Salud ){
-            Salud sal=(Salud) producto;
-            String sql = "INSERT INTO producto(nombre, precio, cantidad, unidades_por_paquete, desechable,id_tipo) VALUES (?,?,?,?,?,?)";
-            Connection con = ConexionDatabase.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, sal.getNombre());
-            ps.setDouble(2, sal.getPrecio());
-            ps.setInt(3, sal.getStock());
-            ps.setInt(4, sal.getUnidadesPorPaquete());
-            ps.setBoolean(5, sal.isDesechable());
-            ps.setInt(6,2);
-            ps.executeUpdate();
-        }
-        else if (producto instanceof CuidadoPersonal){
-            CuidadoPersonal cuid=(CuidadoPersonal) producto;
-            String sql = "INSERT INTO producto(nombre, precio, cantidad, ml, tipo_cuidado, id_tipo) VALUES (?,?,?,?,?,?)";
-            Connection con = ConexionDatabase.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setString(1, cuid.getNombre());
-            ps.setInt(2, cuid.getPrecio());
-            ps.setInt(3, cuid.getStock());
-            ps.setInt(4, cuid.getMl());
-            ps.setString(5, cuid.getTipo());
-            ps.setInt(6,3);
-            ps.executeUpdate();
+    public static void guardarProveedor(Proveedor proveedor) throws PersistenciaException {
+        String sql = "SELECT * FROM proveedor WHERE rut=?";
+
+        try (Connection con = ConexionDatabase.getConnection(); PreparedStatement ps = con.prepareStatement(sql)){
+
+            ps.setString(1, proveedor.getRut());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    String sqlInsert = "INSERT INTO proveedor(rut, nombre) VALUES (?, ?)";
+                    try (PreparedStatement pst = con.prepareStatement(sqlInsert)) {
+                         pst.setString(1, proveedor.getRut());
+                         pst.setString(2, proveedor.getNombre());
+                         pst.executeUpdate();
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
     }
 
-    public static void actualizar(Producto producto) throws SQLException {
+    public static void insertar(Producto producto) throws PersistenciaException, SQLException {
+        guardarProveedor(producto.getProveedor());
+        //Falta agregar los set de proveedor//
+        try {
+            if (producto instanceof Saneante) {
+                Saneante san = (Saneante) producto;
+                String sql = "INSERT INTO producto(nombre, precio, cantidad, tipo_piso,ml_producto, id_tipo) VALUES (?,?,?,?,?,?)";
+                Connection con = ConexionDatabase.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, san.getNombre());
+                ps.setDouble(2, san.getPrecio());
+                ps.setInt(3, san.getStock());
+                ps.setString(4, san.getTipo_piso());
+                ps.setInt(5, san.getMl_producto());
+                ps.setInt(6, 1);
+                ps.executeUpdate();
+            } else if (producto instanceof Salud) {
+                Salud sal = (Salud) producto;
+                String sql = "INSERT INTO producto(nombre, precio, cantidad, unidades_por_paquete, desechable,id_tipo) VALUES (?,?,?,?,?,?)";
+                Connection con = ConexionDatabase.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, sal.getNombre());
+                ps.setDouble(2, sal.getPrecio());
+                ps.setInt(3, sal.getStock());
+                ps.setInt(4, sal.getUnidadesPorPaquete());
+                ps.setBoolean(5, sal.isDesechable());
+                ps.setInt(6, 2);
+                ps.executeUpdate();
+            } else if (producto instanceof CuidadoPersonal) {
+                CuidadoPersonal cuid = (CuidadoPersonal) producto;
+                String sql = "INSERT INTO producto(nombre, precio, cantidad, ml, tipo_cuidado, id_tipo) VALUES (?,?,?,?,?,?)";
+                Connection con = ConexionDatabase.getConnection();
+                PreparedStatement ps = con.prepareStatement(sql);
+                ps.setString(1, cuid.getNombre());
+                ps.setInt(2, cuid.getPrecio());
+                ps.setInt(3, cuid.getStock());
+                ps.setInt(4, cuid.getMl());
+                ps.setString(5, cuid.getTipo());
+                ps.setInt(6, 3);
+                ps.executeUpdate();
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al insertar productos", e);
+        }
+    }
+
+    public static void actualizar(Producto producto) throws PersistenciaException, SQLException {
         if (producto instanceof Saneante) {
             Saneante san=(Saneante) producto;
             String sql = "UPDATE producto SET nombre=?, precio=?, cantidad=?,tipo_piso=?,ml_producto=?,id_tipo=? WHERE id=?";
@@ -161,7 +186,7 @@ public class DistribuidoraDao{
         }
     }
 
-    public static void eliminar(int idd) throws SQLException {
+    public static void eliminar(int idd) throws PersistenciaException, SQLException {
         String sql = "DELETE FROM producto WHERE id=?";
         Connection con = ConexionDatabase.getConnection();
         PreparedStatement ps = con.prepareStatement(sql);
