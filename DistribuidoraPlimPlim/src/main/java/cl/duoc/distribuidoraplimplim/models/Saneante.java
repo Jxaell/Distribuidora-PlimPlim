@@ -5,7 +5,7 @@ public class Saneante extends Producto {
     private String tipo_piso;
     private int ml_producto;
 
-    public Saneante(String codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
+    public Saneante(int codigo, String nombre, int precio, int stock, String tipo_piso, int ml_producto) {
         super(codigo, nombre, precio, stock);
         this.setTipo_piso(tipo_piso);
         this.setMl_producto(ml_producto);

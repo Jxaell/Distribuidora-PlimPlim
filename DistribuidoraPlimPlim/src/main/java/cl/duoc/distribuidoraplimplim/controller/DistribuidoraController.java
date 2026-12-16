@@ -104,7 +104,7 @@ public class DistribuidoraController {
             DistribuidoraDao.insertar(s1);
         }
         else if (cmbTipo.getValue().equals("Salud")) {
-            Salud s2 = new Salud(0, nombre, precio, Cantidad,Unidades,);
+            Salud s2 = new Salud(0, nombre, precio, Cantidad,Unidades,Desechable);
             DistribuidoraDao.insertar(s2);
         }
         else if (cmbTipo.getValue().equals("Cuidado Personal")) {
