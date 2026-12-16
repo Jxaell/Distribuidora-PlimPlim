@@ -1,6 +1,8 @@
 package cl.duoc.distribuidoraplimplim.models;
 
 public interface Descuento {
-    boolean descontar(int cantidad);
-    double calculo(int cantidad);
+    double CalcularDescuento(int precio);
+
+    double CalcularPrecioFinal(int precio);
+
 }
