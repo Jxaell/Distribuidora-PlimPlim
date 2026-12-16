@@ -2,7 +2,6 @@ package cl.duoc.distribuidoraplimplim.controller;
 
 import cl.duoc.distribuidoraplimplim.dao.PersistenciaException;
 import cl.duoc.distribuidoraplimplim.dao.DistribuidoraDao;
-import cl.duoc.distribuidoraplimplim.repository.DistribuidoraRepository;
 import cl.duoc.distribuidoraplimplim.models.*;
 
 
@@ -37,11 +36,14 @@ public class DistribuidoraController {
     @FXML private TextField TxtMLProducto2;
     @FXML private TextField TxtUnidades;
     @FXML private CheckBox CHKDesechable;
+    @FXML private TextField TxtRut;
+    @FXML private TextField TxtNombreP;
     @FXML private Label lblEstado;
-    @FXML private TextField TxtRutProveedor;
-    @FXML private TextField TxtNombreProveedor;
 
+
+    private final DistribuidoraDao distribuidoraDao = new DistribuidoraDao();
     private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
+    private final ObservableList<Proveedor> listaProveedores = FXCollections.observableArrayList();
 
 
     @FXML
@@ -53,10 +55,11 @@ public class DistribuidoraController {
         });
 
         cmbTipo.getItems().addAll("Saneante","Salud","Cuidado Personal");
+        colID.setCellValueFactory(new PropertyValueFactory<>("id"));
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        tablaProductos.setItems(DistribuidoraRepository.getProductos());
+        tablaProductos.setItems(getProductos());
         colTipo.setCellValueFactory(cellData -> {
             Producto prod = cellData.getValue();
             String tipo="";
@@ -70,8 +73,11 @@ public class DistribuidoraController {
 
             return new SimpleStringProperty(tipo);
         });
+        colRutProveedor.setCellValueFactory(new PropertyValueFactory<>("Rut Proveedor"));
+        colProveedor.setCellValueFactory(new PropertyValueFactory<>("Nombre Proveedor"));
 
         cargarProductos();
+
     }
 
     private ObservableList<Producto> getProductos() {
@@ -80,14 +86,14 @@ public class DistribuidoraController {
 
     private void cargarProductos() {
         try {
-            DistribuidoraRepository.cargarProductos();
+            listaProductos.setAll(DistribuidoraDao.listarTodos());
         } catch (PersistenciaException e) {
-            mostrarError("No fue posible cargar los productos.", e);
+            mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
         }
     }
 
     @FXML
-    private void guardarProducto() throws SQLException {
+    private void guardarProducto() throws SQLException, PersistenciaException {
         String nombre =  TxtNombre.getText();
         String precioTxt = TxtPrecio.getText();
         String CantidadTxt =TxtCantidad.getText();
@@ -97,6 +103,8 @@ public class DistribuidoraController {
         String MLProducto2Txt = TxtMLProducto2.getText();
         String UnidadesTxt = TxtUnidades.getText();
         Boolean Desechable = CHKDesechable.isSelected();
+        String rut = TxtRut.getText();
+        String NombreP = TxtNombreP.getText();
 
 
         int precio= Integer.parseInt(precioTxt);
@@ -106,22 +114,25 @@ public class DistribuidoraController {
         int Unidades= Integer.parseInt(UnidadesTxt);
 
         if (cmbTipo.getValue().equals("Saneante")) {
-            Saneante s1= new Saneante(0,nombre,precio,Cantidad,TipoPiso,MLProducto);
+            Proveedor P = new Proveedor(rut,NombreP);
+            Saneante s1= new Saneante(0,nombre,precio,Cantidad,P,TipoPiso,MLProducto);
             DistribuidoraDao.insertar(s1);
         }
         else if (cmbTipo.getValue().equals("Salud")) {
-            Salud s2 = new Salud(0, nombre, precio, Cantidad,Unidades,Desechable);
+            Proveedor P = new Proveedor(rut,NombreP);
+            Salud s2 = new Salud(0, nombre, precio, Cantidad,P,Unidades,Desechable);
             DistribuidoraDao.insertar(s2);
         }
         else if (cmbTipo.getValue().equals("Cuidado Personal")) {
-            CuidadoPersonal c = new CuidadoPersonal(0, nombre, precio, Cantidad,MLProducto2,TipoCuidado);
+            Proveedor P = new Proveedor(rut,NombreP);
+            CuidadoPersonal c = new CuidadoPersonal(0, nombre, precio, Cantidad,P,MLProducto2,TipoCuidado);
             DistribuidoraDao.insertar(c);
         }
         cargarProductos();
     }
 
     @FXML
-    private void actualizarProducto() throws SQLException {
+    private void actualizarProducto() throws SQLException, PersistenciaException {
         String nombre =  TxtNombre.getText();
         String precioTxt = TxtPrecio.getText();
         String CantidadTxt =TxtCantidad.getText();
@@ -131,24 +142,29 @@ public class DistribuidoraController {
         String MLProducto2Txt = TxtMLProducto2.getText();
         String UnidadesTxt = TxtUnidades.getText();
         CheckBox Desechablechk = CHKDesechable;
+        String rut = TxtRut.getText();
+        String NombreP = TxtNombreP.getText();
 
         int precio= Integer.parseInt(precioTxt);
         int Cantidad= Integer.parseInt(CantidadTxt);
 
         if (cmbTipo.getValue().equals("Saneante")) {
+            Proveedor P = new Proveedor(rut,NombreP);
             int MLProducto= Integer.parseInt(MLProductoTxt);
-            Saneante s1= new Saneante(0,nombre,precio,Cantidad,TipoPiso,MLProducto);
+            Saneante s1= new Saneante(0,nombre,precio,Cantidad,P,TipoPiso,MLProducto);
             DistribuidoraDao.actualizar(s1);
         }
         else if (cmbTipo.getValue().equals("Salud")) {
+            Proveedor P = new Proveedor(rut,NombreP);
             int Unidades = Integer.parseInt(UnidadesTxt);
             boolean Desechable= Boolean.parseBoolean(String.valueOf(Desechablechk));
-            Salud s2= new Salud(0,nombre,precio,Cantidad,Unidades,Desechable);
+            Salud s2= new Salud(0,nombre,precio,Cantidad,P,Unidades,Desechable);
             DistribuidoraDao.actualizar(s2);
         }
         else if (cmbTipo.getValue().equals("Cuidado Personal")) {
+            Proveedor P = new Proveedor(rut,NombreP);
             int MLProducto2= Integer.parseInt(MLProducto2Txt);
-            CuidadoPersonal c= new CuidadoPersonal(0,nombre,precio,Cantidad,MLProducto2,TipoCuidado);
+            CuidadoPersonal c= new CuidadoPersonal(0,nombre,precio,Cantidad,P,MLProducto2,TipoCuidado);
             DistribuidoraDao.actualizar(c);
         }
         cargarProductos();
@@ -173,7 +189,7 @@ public class DistribuidoraController {
                 .ifPresent(respuesta -> {
                     try {
                         DistribuidoraDao.eliminar(seleccionado.getCodigo());
-                    } catch (SQLException e) {
+                    } catch (PersistenciaException e) {
                         throw new RuntimeException(e);
                     }
                 });
