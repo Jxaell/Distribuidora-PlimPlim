@@ -1,6 +1,7 @@
 module cl.duoc.distribuidoraplimplim {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.sql;
 
 
     opens cl.duoc.distribuidoraplimplim to javafx.fxml;
