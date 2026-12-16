@@ -1,12 +1,11 @@
 package cl.duoc.distribuidoraplimplim.repository;
 
-import cl.duoc.distribuidoraplimplim.dao.DistribuidoraDao;
 import cl.duoc.distribuidoraplimplim.models.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class DistribuidoraRepository {
-    private static final DistribuidoraDao dao = new DistribuidoraDao();
+
     private static final ObservableList<Producto>  productos = FXCollections.observableArrayList();
 
     private DistribuidoraRepository () {

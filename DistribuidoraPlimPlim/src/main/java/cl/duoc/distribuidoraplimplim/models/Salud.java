@@ -4,8 +4,8 @@ public class Salud extends Producto implements Descuento {
     private int unidadesPorPaquete;
     private boolean desechable;
 
-    public Salud(int codigo, String nombre, int precio, int stock, int unidadesPorPaquete, boolean desechable) {
-        super(codigo, nombre, precio, stock);
+    public Salud(int codigo, String nombre, int precio, int stock, Proveedor proveedor, int unidadesPorPaquete, boolean desechable) {
+        super(codigo, nombre, precio, stock, proveedor);
         this.setUnidadesPorPaquete(unidadesPorPaquete);
         this.setDesechable(desechable);
     }

@@ -10,7 +10,7 @@ public abstract class Producto implements Descuento {
     public Producto() {
     }
 
-    public Producto(int codigo, String nombre, int precio, int stock) {
+    public Producto(int codigo, String nombre, int precio, int stock,  Proveedor proveedor) {
         this.setCodigo(codigo);
         this.setNombre(nombre);
         this.setPrecio(precio);
@@ -24,7 +24,7 @@ public abstract class Producto implements Descuento {
     }
 
     public void setCodigo(int codigo) {
-        if (codigo >= 0) {
+        if (codigo <= 0) {
             throw new  IllegalArgumentException("El codigo es obligatorio");
         }
         else {

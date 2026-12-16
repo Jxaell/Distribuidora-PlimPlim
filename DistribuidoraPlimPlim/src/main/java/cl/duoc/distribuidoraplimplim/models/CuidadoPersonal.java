@@ -4,8 +4,8 @@ public class CuidadoPersonal extends Producto implements Descuento {
     private int ml;
     private String tipo;
 
-    public CuidadoPersonal(int codigo, String nombre, int precio, int stock, int ml, String tipo) {
-        super(codigo, nombre, precio, stock);
+    public CuidadoPersonal(int codigo, String nombre, int precio, int stock, Proveedor proveedor, int ml, String tipo) {
+        super(codigo, nombre, precio, stock, proveedor);
         this.setMl(ml);
         this.setTipo(tipo);
     }

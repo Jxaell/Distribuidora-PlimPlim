@@ -1,10 +1,7 @@
 package cl.duoc.distribuidoraplimplim.dao;
 
 import cl.duoc.distribuidoraplimplim.database.ConexionDatabase;
-import cl.duoc.distribuidoraplimplim.models.Salud;
-import cl.duoc.distribuidoraplimplim.models.Producto;
-import cl.duoc.distribuidoraplimplim.models.Saneante;
-import cl.duoc.distribuidoraplimplim.models.CuidadoPersonal;
+import cl.duoc.distribuidoraplimplim.models.*;
 
 import java.sql.*;
 import java.util.ArrayList;
@@ -22,33 +19,51 @@ public class DistribuidoraDao{
             int tipo;
             while (rs.next()) {
                 tipo = rs.getInt("id_tipo");
+              String sqlProveedor = "SELECT * FROM proveedor WHERE rut=?";
+                Proveedor proveedor;
+                try (PreparedStatement pst = con.prepareStatement(sqlProveedor)) {
+                    pst.setString(1, rs.getString("rut_proveedor"));
+                    try (ResultSet rst = pst.executeQuery()) {
+                         if (rst.next()) {
+                             proveedor = new Proveedor(
+                                     rst.getString("rut"),
+                                     rst.getString("nombre")
+                             );
+                         } else {
+                             throw new PersistenciaException("No se encontro el proveedor");
+                         }
+                    }
+                }
                 if (tipo == 1) {
                     listaProductos.add(new Saneante(
-                            rs.getInt("ID"),
-                            rs.getString("Nombre"),
-                            rs.getInt("Precio"),
-                            rs.getInt("Cantidad"),
-                            rs.getString("Tipo Piso"),
-                            rs.getInt("Ml Producto")
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getInt("precio"),
+                            rs.getInt("cantidad"),
+                            proveedor,
+                            rs.getString("tipo_piso"),
+                            rs.getInt("ml_producto")
                             ));
                 } else if (tipo == 2) {
                     listaProductos.add(new Salud(
-                            rs.getInt("ID"),
-                            rs.getString("Nombre"),
-                            rs.getInt("Precio"),
-                            rs.getInt("Cantidad"),
-                            rs.getInt("Unidades por paquete"),
-                            rs.getBoolean("Es desechable")
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getInt("precio"),
+                            rs.getInt("cantidad"),
+                            proveedor,
+                            rs.getInt("unidades_por_paquete"),
+                            rs.getBoolean("desechable")
                     ));
                 }
                 else if (tipo == 3) {
                     listaProductos.add(new CuidadoPersonal(
-                            rs.getInt("ID"),
-                            rs.getString("Nombre"),
-                            rs.getInt("Precio"),
-                            rs.getInt("Cantidad"),
-                            rs.getInt("Ml Producto"),
-                            rs.getString("Tipo Cuidado")
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getInt("precio"),
+                            rs.getInt("cantidad"),
+                            proveedor,
+                            rs.getInt("ml"),
+                            rs.getString("tipo_cuidado")
                     ));
                 }
             }
@@ -61,7 +76,7 @@ public class DistribuidoraDao{
     public static void insertar(Producto producto) throws SQLException {
         if (producto instanceof Saneante) {
             Saneante san=(Saneante) producto;
-            String sql = "INSERT INTO producto(nombre, precio, stock,tipo_piso,ml_producto) VALUES (?,?,?,?,?)";
+            String sql = "INSERT INTO producto(nombre, precio, cantidad, tipo_piso,ml_producto, id_tipo) VALUES (?,?,?,?,?,?)";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, san.getNombre());
@@ -69,11 +84,12 @@ public class DistribuidoraDao{
             ps.setInt(3, san.getStock());
             ps.setString(4, san.getTipo_piso());
             ps.setInt(5, san.getMl_producto());
+            ps.setInt(6,1);
             ps.executeUpdate();
         }
         else if (producto instanceof Salud ){
             Salud sal=(Salud) producto;
-            String sql = "INSERT INTO producto(nombre, precio, stock,talla,material,id_tipo) VALUES (?,?,?,?,?,?)";
+            String sql = "INSERT INTO producto(nombre, precio, cantidad, unidades_por_paquete, desechable,id_tipo) VALUES (?,?,?,?,?,?)";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sal.getNombre());
@@ -81,19 +97,20 @@ public class DistribuidoraDao{
             ps.setInt(3, sal.getStock());
             ps.setInt(4, sal.getUnidadesPorPaquete());
             ps.setBoolean(5, sal.isDesechable());
+            ps.setInt(6,2);
             ps.executeUpdate();
         }
         else if (producto instanceof CuidadoPersonal){
             CuidadoPersonal cuid=(CuidadoPersonal) producto;
-            String sql = "UPDATE producto SET nombre=?, precio=?, stock=?,garantia=null,talla=?,material=?,id_tipo=2 WHERE id=?";
+            String sql = "INSERT INTO producto(nombre, precio, cantidad, ml, tipo_cuidado, id_tipo) VALUES (?,?,?,?,?,?)";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, cuid.getNombre());
             ps.setInt(2, cuid.getPrecio());
             ps.setInt(3, cuid.getStock());
-            ps.setString(4, cuid.getTipo());
-            ps.setInt(5, cuid.getMl());
-
+            ps.setInt(4, cuid.getMl());
+            ps.setString(5, cuid.getTipo());
+            ps.setInt(6,3);
             ps.executeUpdate();
         }
     }
@@ -101,7 +118,7 @@ public class DistribuidoraDao{
     public static void actualizar(Producto producto) throws SQLException {
         if (producto instanceof Saneante) {
             Saneante san=(Saneante) producto;
-            String sql = "INSERT INTO producto(nombre, precio, stock,tipo_piso,ml_producto) VALUES (?,?,?,?,?)";
+            String sql = "UPDATE producto SET nombre=?, precio=?, cantidad=?,tipo_piso=?,ml_producto=?,id_tipo=? WHERE id=?";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, san.getNombre());
@@ -109,11 +126,13 @@ public class DistribuidoraDao{
             ps.setInt(3, san.getStock());
             ps.setString(4, san.getTipo_piso());
             ps.setInt(5, san.getMl_producto());
+            ps.setInt(6, 1);
+            ps.setInt(7, san.getCodigo());
             ps.executeUpdate();
         }
         else if (producto instanceof Salud ){
             Salud sal=(Salud) producto;
-            String sql = "INSERT INTO producto(nombre, precio, stock,talla,material,id_tipo) VALUES (?,?,?,?,?,?)";
+            String sql = "UPDATE producto SET nombre=?, precio=?, cantidad=?,unidades_por_paquete=?,desechable=?,id_tipo=? WHERE id=?";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, sal.getNombre());
@@ -121,18 +140,22 @@ public class DistribuidoraDao{
             ps.setInt(3, sal.getStock());
             ps.setInt(4, sal.getUnidadesPorPaquete());
             ps.setBoolean(5, sal.isDesechable());
+            ps.setInt(6, 2);
+            ps.setInt(7, sal.getCodigo());
             ps.executeUpdate();
         }
         else if (producto instanceof CuidadoPersonal){
             CuidadoPersonal cuid=(CuidadoPersonal) producto;
-            String sql = "UPDATE producto SET nombre=?, precio=?, stock=?,garantia=null,talla=?,material=?,id_tipo=2 WHERE id=?";
+            String sql = "UPDATE producto SET nombre=?, precio=?, cantidad=?,ml=?,tipo_cuidado=?,id_tipo=? WHERE id=?";
             Connection con = ConexionDatabase.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setString(1, cuid.getNombre());
             ps.setInt(2, cuid.getPrecio());
             ps.setInt(3, cuid.getStock());
-            ps.setString(4, cuid.getTipo());
-            ps.setInt(5, cuid.getMl());
+            ps.setInt(4, cuid.getMl());
+            ps.setString(5, cuid.getTipo());
+            ps.setInt(6, 3);
+            ps.setInt(7, cuid.getCodigo());
 
             ps.executeUpdate();
         }
