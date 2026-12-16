@@ -24,7 +24,7 @@ public abstract class Producto implements Descuento {
     }
 
     public void setCodigo(int codigo) {
-        if (codigo <= 0) {
+        if (codigo < 0) {
             throw new  IllegalArgumentException("El codigo es obligatorio");
         }
         else {
