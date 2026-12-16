@@ -21,7 +21,7 @@
           <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
             <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />
             <TableColumn fx:id="colPrecio" prefWidth="138.0" text="Precio" />
-            <TableColumn fx:id="colPrecioFinal" prefWidth="118.0" text="Precio Final" />
+            <TableColumn fx:id="colTipo" prefWidth="118.0" text="Tipo" />
         </columns>
       </TableView>
    </center>
