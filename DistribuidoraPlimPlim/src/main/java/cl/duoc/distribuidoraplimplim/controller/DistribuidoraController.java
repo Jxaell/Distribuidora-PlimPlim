@@ -23,6 +23,9 @@ public class DistribuidoraController {
     @FXML private TableColumn<Producto, Integer> colCantidad;
     @FXML private TableColumn<Producto, Integer> colPrecio;
     @FXML private TableColumn<Producto, Integer> colPrecioFinal;
+    @FXML private TableColumn<Producto, String> colRutProveedor;
+    @FXML private TableColumn<Producto, String> colProveedor;
+
 
     @FXML private ComboBox cmbTipo;
     @FXML private TextField TxtNombre;
