@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="796.0" prefWidth="1010.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="796.0" prefWidth="1123.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
    <left>
       <VBox prefHeight="739.0" prefWidth="211.0" BorderPane.alignment="CENTER">
          <children>
@@ -185,18 +185,14 @@
             <TableView fx:id="tablaProductos" prefHeight="686.0" prefWidth="664.0">
                <columns>
                   <TableColumn fx:id="colID" minWidth="0.0" prefWidth="105.0" text="ID" />
-                  <TableColumn fx:id="colNombre" prefWidth="127.0" text="Nombre" />
-                  <TableColumn fx:id="colCantidad" prefWidth="96.0" text="Cantidad" />
-                  <TableColumn fx:id="colPrecio" prefWidth="169.0" text="Precio" />
-                  <TableColumn fx:id="colTipo" prefWidth="144.0" text="Tipo" />
-                  <TableColumn fx:id="colPrecioFinal" prefWidth="154.0" text="Precio Final" />
+                  <TableColumn fx:id="colNombre" text="Nombre" />
+                  <TableColumn fx:id="colCantidad" prefWidth="112.0" text="Cantidad" />
+                  <TableColumn fx:id="colPrecio" prefWidth="109.0" text="Precio" />
+                  <TableColumn fx:id="colTipo" prefWidth="66.0" text="Tipo" />
+                  <TableColumn fx:id="colPrecioFinal" prefWidth="115.0" text="Precio Final" />
+                <TableColumn fx:id="colRutProveedor" prefWidth="164.0" text="Rut Proveedor" />
+                <TableColumn fx:id="colProveedor" maxWidth="173.0" minWidth="-1.0" prefWidth="155.0" text="Nombre Proveedor" />
                </columns>
-            </TableView>
-            <TableView prefHeight="667.0" prefWidth="799.0">
-              <columns>
-                <TableColumn prefWidth="169.0" text="Rut Proveedor" />
-                <TableColumn minWidth="0.0" prefWidth="206.0" text="Nombre Proveedor" />
-              </columns>
             </TableView>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
