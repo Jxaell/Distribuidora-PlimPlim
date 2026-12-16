@@ -93,7 +93,7 @@ public class DistribuidoraController {
 
     private void cargarProductos() {
         try {
-            listaProductos.setAll(DistribuidoraDao.listarTodos());
+            DistribuidoraRepository.cargarProductos();
         } catch (PersistenciaException e) {
             mostrarError("No fue posible cargar los productos. Revisa MySQL y la conexión.", e);
         }
