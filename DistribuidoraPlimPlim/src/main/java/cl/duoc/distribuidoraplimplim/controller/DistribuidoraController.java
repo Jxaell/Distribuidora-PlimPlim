@@ -40,6 +40,12 @@ public class DistribuidoraController {
     @FXML private TextField TxtRut;
     @FXML private TextField TxtNombreP;
     @FXML private Label lblEstado;
+    @FXML private Label lblProductoCompra;
+    @FXML private Label lblPrecioUnitario;
+    @FXML private TextField TxtCantidadCompra;
+    @FXML private Label lblSubtotal;
+    @FXML private Label lblDescuento;
+    @FXML private Label lblPrecioFinal;
 
 
     @FXML
@@ -222,6 +228,13 @@ public class DistribuidoraController {
         TxtCantidad.setText(Integer.toString(seleccionado.getStock()));
         TxtRut.setText(seleccionado.getProveedor().getRut());
         TxtNombreP.setText(seleccionado.getProveedor().getNombre());
+        lblProductoCompra.setText(seleccionado.getNombre());
+        lblPrecioUnitario.setText("$" + seleccionado.getPrecio());
+
+        TxtCantidadCompra.clear();
+        lblSubtotal.setText("$0");
+        lblDescuento.setText("$0");
+        lblPrecioFinal.setText("$0");
 
         if (seleccionado instanceof Saneante) {
             cmbTipo.setValue("Saneante");
@@ -268,4 +281,40 @@ public class DistribuidoraController {
         e.printStackTrace();
     }
 
+    @FXML
+    private void calcularCompra() {
+        Producto seleccionado = tablaProductos.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+            alerta.setTitle("Selecciona un producto");
+            alerta.setContentText("Debes seleccionar un producto.");
+            alerta.showAndWait();
+            return;
+        }
+
+        try {
+            int cantidad = Integer.parseInt(TxtCantidadCompra.getText());
+
+            if (cantidad <= 0 || cantidad > seleccionado.getStock()) {
+                throw new IllegalArgumentException("Cantidad no válida.");
+            }
+
+            int subtotal = seleccionado.getPrecio() * cantidad;
+            double descuento = 0;
+            double precioFinal = subtotal;
+
+            if (cantidad > 20) {
+                descuento = seleccionado.CalcularDescuento(subtotal);
+                precioFinal = seleccionado.CalcularPrecioFinal(subtotal);
+            }
+
+            lblSubtotal.setText("$" + subtotal);
+            lblDescuento.setText("$" + descuento);
+            lblPrecioFinal.setText("$" + precioFinal);
+
+        } catch (IllegalArgumentException e) {
+            mostrarError("Revisa la cantidad ingresada.", e);
+        }
+    }
 }
