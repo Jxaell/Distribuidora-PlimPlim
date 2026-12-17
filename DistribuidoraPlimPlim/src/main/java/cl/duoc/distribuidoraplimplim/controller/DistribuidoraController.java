@@ -177,20 +177,20 @@ public class DistribuidoraController {
         if (cmbTipo.getValue().equals("Saneante")) {
 
             int MLProducto= Integer.parseInt(MLProductoTxt);
-            Saneante s1= new Saneante(0,nombre,precio,Cantidad,proveedor,TipoPiso,MLProducto);
+            Saneante s1= new Saneante(codigo,nombre,precio,Cantidad,proveedor,TipoPiso,MLProducto);
             DistribuidoraRepository.actualizarProducto(s1);
         }
         else if (cmbTipo.getValue().equals("Salud")) {
 
             int Unidades = Integer.parseInt(UnidadesTxt);
             boolean Desechable= Boolean.parseBoolean(String.valueOf(Desechablechk));
-            Salud s2= new Salud(0,nombre,precio,Cantidad,proveedor,Unidades,Desechable);
+            Salud s2= new Salud(codigo,nombre,precio,Cantidad,proveedor,Unidades,Desechable);
             DistribuidoraRepository.actualizarProducto(s2);
         }
         else if (cmbTipo.getValue().equals("Cuidado Personal")) {
 
             int MLProducto2= Integer.parseInt(MLProducto2Txt);
-            CuidadoPersonal c= new CuidadoPersonal(0,nombre,precio,Cantidad,proveedor,MLProducto2,TipoCuidado);
+            CuidadoPersonal c= new CuidadoPersonal(codigo,nombre,precio,Cantidad,proveedor,MLProducto2,TipoCuidado);
             DistribuidoraRepository.actualizarProducto(c);
         }
     }
