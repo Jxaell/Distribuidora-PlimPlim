@@ -1,4 +1,5 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.CheckBox?>
@@ -10,150 +11,150 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
-<BorderPane xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650" prefWidth="1123" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="650" prefWidth="1123" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.distribuidoraplimplim.controller.DistribuidoraController">
   <left>
-    <VBox prefWidth="320.0" BorderPane.alignment="CENTER" spacing="7.0">
+    <VBox prefWidth="320.0" spacing="7.0" BorderPane.alignment="CENTER">
       <children>
-        <Label text="Insercion de datos"/>
-        <ComboBox fx:id="cmbTipo" prefHeight="25.0" prefWidth="158.0" promptText="Tipo producto"/>
+        <Label text="Insercion de datos" />
+        <ComboBox fx:id="cmbTipo" prefHeight="25.0" prefWidth="158.0" promptText="Tipo producto" />
         <VBox spacing="3" HBox.hgrow="ALWAYS">
-          <Label text="Nombre"/>
-          <TextField fx:id="TxtNombre" prefHeight="25.0" prefWidth="131.0" maxWidth="Infinity"/>
+          <Label text="Nombre" />
+          <TextField fx:id="TxtNombre" maxWidth="Infinity" prefHeight="25.0" prefWidth="131.0" />
         </VBox>
-        <HBox spacing="8" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="8">
           <VBox spacing="3" HBox.hgrow="ALWAYS">
-            <Label text="Precio"/>
-            <TextField fx:id="TxtPrecio" maxWidth="Infinity"/>
+            <Label text="Precio" />
+            <TextField fx:id="TxtPrecio" maxWidth="Infinity" />
           </VBox>
           <VBox spacing="3" HBox.hgrow="ALWAYS">
-            <Label text="Cantidad"/>
-            <TextField fx:id="TxtCantidad" maxWidth="Infinity"/>
+            <Label text="Cantidad" />
+            <TextField fx:id="TxtCantidad" maxWidth="Infinity" />
           </VBox>
         </HBox>
         <Label text="Insercion Proveedores">
           <padding>
-            <Insets left="5.0"/>
+            <Insets left="5.0" />
           </padding>
         </Label>
-        <HBox spacing="8" alignment="CENTER_LEFT">
+        <HBox alignment="CENTER_LEFT" spacing="8">
           <VBox spacing="3" HBox.hgrow="ALWAYS">
             <Label text="Rut Proveedor">
               <padding>
-                <Insets left="5.0"/>
+                <Insets left="5.0" />
               </padding>
             </Label>
-            <TextField fx:id="TxtRut" prefHeight="17.0" prefWidth="152.0" maxWidth="Infinity">
+            <TextField fx:id="TxtRut" maxWidth="Infinity" prefHeight="17.0" prefWidth="152.0">
               <padding>
-                <Insets left="5.0"/>
+                <Insets left="5.0" />
               </padding>
             </TextField>
           </VBox>
           <VBox spacing="3" HBox.hgrow="ALWAYS">
             <Label text="Nombre Proveedor">
               <padding>
-                <Insets left="5.0"/>
+                <Insets left="5.0" />
               </padding>
             </Label>
             <TextField fx:id="TxtNombreP" maxWidth="Infinity">
               <padding>
-                <Insets left="5.0"/>
+                <Insets left="5.0" />
               </padding>
             </TextField>
           </VBox>
         </HBox>
-        <VBox spacing="5" fx:id="vboxSaneante">
-          <Label text="Saneantes"/>
-          <HBox spacing="8" alignment="CENTER_LEFT">
+        <VBox fx:id="vboxSaneante" spacing="5">
+          <Label text="Saneantes" />
+          <HBox alignment="CENTER_LEFT" spacing="8">
             <VBox spacing="3" HBox.hgrow="ALWAYS">
-              <Label text="Tipo de superficie"/>
-              <TextField fx:id="TxtTipoPiso" maxWidth="Infinity"/>
+              <Label text="Tipo de superficie" />
+              <TextField fx:id="TxtTipoPiso" maxWidth="Infinity" />
             </VBox>
             <VBox spacing="3" HBox.hgrow="ALWAYS">
-              <Label text="ML del producto"/>
-              <TextField fx:id="TxtMLProducto" maxWidth="Infinity"/>
-            </VBox>
-          </HBox>
-        </VBox>
-        <VBox spacing="5" fx:id="vboxCuidadoPersonal">
-          <Label text="Cuidado personal"/>
-          <HBox spacing="8" alignment="CENTER_LEFT">
-            <VBox spacing="3" HBox.hgrow="ALWAYS">
-              <Label text="Tipo de cuidado"/>
-              <TextField fx:id="TxtTipoCuidado" maxWidth="Infinity"/>
-            </VBox>
-            <VBox spacing="3" HBox.hgrow="ALWAYS">
-              <Label text="ML del producto"/>
-              <TextField fx:id="TxtMLProducto2" maxWidth="Infinity"/>
+              <Label text="ML del producto" />
+              <TextField fx:id="TxtMLProducto" maxWidth="Infinity" />
             </VBox>
           </HBox>
         </VBox>
-        <VBox spacing="5" fx:id="vboxSalud">
-          <Label text="Salud"/>
-          <HBox spacing="8" alignment="CENTER_LEFT">
+        <VBox fx:id="vboxCuidadoPersonal" spacing="5">
+          <Label text="Cuidado personal" />
+          <HBox alignment="CENTER_LEFT" spacing="8">
             <VBox spacing="3" HBox.hgrow="ALWAYS">
-              <Label text="Unidades por paquete"/>
-              <TextField fx:id="TxtUnidades" maxWidth="Infinity"/>
+              <Label text="Tipo de cuidado" />
+              <TextField fx:id="TxtTipoCuidado" maxWidth="Infinity" />
             </VBox>
-            <CheckBox fx:id="CHKDesechable" mnemonicParsing="false" text="Es desechable"/>
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+              <Label text="ML del producto" />
+              <TextField fx:id="TxtMLProducto2" maxWidth="Infinity" />
+            </VBox>
           </HBox>
         </VBox>
-        <HBox spacing="8" alignment="CENTER_LEFT">
-          <Button mnemonicParsing="false" onAction="#guardarProducto" text="Guardar"/>
-          <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Actualizar"/>
-          <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar"/>
-          <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar"/>
+        <VBox fx:id="vboxSalud" spacing="5">
+          <Label text="Salud" />
+          <HBox alignment="CENTER_LEFT" spacing="8">
+            <VBox spacing="3" HBox.hgrow="ALWAYS">
+              <Label text="Unidades por paquete" />
+              <TextField fx:id="TxtUnidades" maxWidth="Infinity" />
+            </VBox>
+            <CheckBox fx:id="CHKDesechable" mnemonicParsing="false" text="Es desechable" />
+          </HBox>
+        </VBox>
+        <HBox alignment="CENTER_LEFT" spacing="8">
+          <Button mnemonicParsing="false" onAction="#guardarProducto" text="Guardar" />
+          <Button mnemonicParsing="false" onAction="#actualizarProducto" text="Actualizar" />
+          <Button mnemonicParsing="false" onAction="#eliminarProducto" text="Eliminar" />
+          <Button mnemonicParsing="false" onAction="#limpiar" text="Limpiar" />
         </HBox>
         <Label fx:id="lblEstado" text="Esperando conexion ...">
           <padding>
-            <Insets top="10.0"/>
+            <Insets top="10.0" />
           </padding>
         </Label>
       </children>
       <padding>
-        <Insets top="10" right="10" bottom="10" left="10"/>
+        <Insets bottom="10" left="10" right="10" top="10" />
       </padding>
     </VBox>
   </left>
   <center>
-    <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER" spacing="8">
+    <VBox prefHeight="200.0" prefWidth="100.0" spacing="8" BorderPane.alignment="CENTER">
       <children>
         <TableView fx:id="tablaProductos" prefHeight="420" prefWidth="664.0" VBox.vgrow="ALWAYS">
           <columns>
-            <TableColumn fx:id="colID" prefWidth="45" text="ID"/>
-            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="120"/>
-            <TableColumn fx:id="colCantidad" prefWidth="65" text="Cantidad"/>
-            <TableColumn fx:id="colPrecio" prefWidth="70" text="Precio"/>
-            <TableColumn fx:id="colTipo" prefWidth="90" text="Tipo"/>
-            <TableColumn fx:id="colRutProveedor" prefWidth="110" text="Rut Proveedor"/>
-            <TableColumn fx:id="colProveedor" prefWidth="140" text="Nombre Proveedor"/>
+            <TableColumn fx:id="colID" prefWidth="45" text="ID" />
+            <TableColumn fx:id="colNombre" prefWidth="120" text="Nombre" />
+            <TableColumn fx:id="colCantidad" prefWidth="65" text="Cantidad" />
+            <TableColumn fx:id="colPrecio" prefWidth="70" text="Precio" />
+            <TableColumn fx:id="colTipo" prefWidth="90" text="Tipo" />
+            <TableColumn fx:id="colRutProveedor" prefWidth="110" text="Rut Proveedor" />
+            <TableColumn fx:id="colProveedor" prefWidth="140" text="Nombre Proveedor" />
           </columns>
         </TableView>
         <VBox spacing="8">
-          <Label text="Calculo de compra" style="-fx-font-weight: bold;"/>
-          <HBox spacing="10" alignment="CENTER_LEFT">
-            <Label text="Producto:"/>
-            <Label fx:id="lblProductoCompra" text="Seleccione un producto"/>
-            <Label text="Precio unitario:"/>
-            <Label fx:id="lblPrecioUnitario" text="-"/>
+          <Label text="Calculo de compra" />
+          <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Producto:" />
+            <Label fx:id="lblProductoCompra" text="Seleccione un producto" />
+            <Label text="Precio unitario:" />
+            <Label fx:id="lblPrecioUnitario" text="-" />
           </HBox>
-          <HBox spacing="10" alignment="CENTER_LEFT">
-            <Label text="Cantidad a comprar:"/>
-            <TextField fx:id="TxtCantidadCompra" prefWidth="100"/>
-            <Button text="Calcular" onAction="#calcularCompra"/>
+          <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Cantidad a comprar:" />
+            <TextField fx:id="TxtCantidadCompra" prefWidth="100" />
+            <Button onAction="#calcularCompra" text="Calcular" />
           </HBox>
-          <HBox spacing="12" alignment="CENTER_LEFT">
-            <Label text="Subtotal:"/>
-            <Label fx:id="lblSubtotal" text="-"/>
-            <Label text="Descuento:"/>
-            <Label fx:id="lblDescuento" text="-"/>
-            <Label text="Precio final:"/>
-            <Label fx:id="lblPrecioFinal" text="-" style="-fx-font-weight: bold;"/>
+          <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Subtotal:" />
+            <Label fx:id="lblSubtotal" text="-" />
+            <Label text="Descuento:" />
+            <Label fx:id="lblDescuento" text="-" />
+            <Label text="Precio final:" />
+            <Label fx:id="lblPrecioFinal" style="-fx-font-weight: bold;" text="-" />
           </HBox>
         </VBox>
       </children>
       <padding>
-        <Insets top="10" right="10" bottom="10" left="5"/>
+        <Insets bottom="10" left="5" right="10" top="10" />
       </padding>
     </VBox>
   </center>
