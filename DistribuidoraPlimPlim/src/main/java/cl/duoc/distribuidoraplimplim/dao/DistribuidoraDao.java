@@ -80,7 +80,7 @@ public class DistribuidoraDao{
 
             ps.setString(1, proveedor.getRut());
             try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
+                if (!rs.next()) {
                     String sqlInsert = "INSERT INTO proveedor(rut, nombre) VALUES (?, ?)";
                     try (PreparedStatement pst = con.prepareStatement(sqlInsert)) {
                          pst.setString(1, proveedor.getRut());
@@ -90,7 +90,7 @@ public class DistribuidoraDao{
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw new PersistenciaException("Error al guardar proveedor", e);
         }
     }
 
