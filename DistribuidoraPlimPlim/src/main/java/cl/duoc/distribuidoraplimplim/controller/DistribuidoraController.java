@@ -42,11 +42,6 @@ public class DistribuidoraController {
     @FXML private Label lblEstado;
 
 
-    private final DistribuidoraDao distribuidoraDao = new DistribuidoraDao();
-    private final ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
-    private final ObservableList<Proveedor> listaProveedores = FXCollections.observableArrayList();
-
-
     @FXML
     public void initialize() {
         tablaProductos.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
@@ -60,7 +55,7 @@ public class DistribuidoraController {
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
         colCantidad.setCellValueFactory(new PropertyValueFactory<>("stock"));
-        tablaProductos.setItems(getProductos());
+        tablaProductos.setItems(DistribuidoraRepository.getProductos());
         colTipo.setCellValueFactory(cellData -> {
             Producto prod = cellData.getValue();
             String tipo="";
@@ -87,9 +82,6 @@ public class DistribuidoraController {
 
     }
 
-    private ObservableList<Producto> getProductos() {
-        return listaProductos;
-    }
 
     private void cargarProductos() {
         try {
