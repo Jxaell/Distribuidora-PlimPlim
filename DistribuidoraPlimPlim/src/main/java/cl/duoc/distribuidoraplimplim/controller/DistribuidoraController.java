@@ -165,7 +165,6 @@ public class DistribuidoraController {
         String TipoCuidado = TxtTipoCuidado.getText();
         String MLProducto2Txt = TxtMLProducto2.getText();
         String UnidadesTxt = TxtUnidades.getText();
-        CheckBox Desechablechk = CHKDesechable;
         String rut = TxtRut.getText();
         String NombreP = TxtNombreP.getText();
 
@@ -183,7 +182,7 @@ public class DistribuidoraController {
         else if (cmbTipo.getValue().equals("Salud")) {
 
             int Unidades = Integer.parseInt(UnidadesTxt);
-            boolean Desechable= Boolean.parseBoolean(String.valueOf(Desechablechk));
+            boolean Desechable= CHKDesechable.isSelected();
             Salud s2= new Salud(codigo,nombre,precio,Cantidad,proveedor,Unidades,Desechable);
             DistribuidoraRepository.actualizarProducto(s2);
         }
